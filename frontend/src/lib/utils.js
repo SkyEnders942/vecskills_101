@@ -1,3 +1,6 @@
+import { format } from "date-fns"
+import { th } from "date-fns/locale"
+
 export { cn } from "cn"
 
 export const IsSuccess = (code) => code >= 200 && code <= 299
@@ -14,8 +17,8 @@ export const Status = {
     },
     progress: {
         label: "กำลังดำเนินการ",
-        bg_color: "bg-blue-200",
-        text_color: "text-blue-400"
+        bg_color: "bg-blue-50",
+        text_color: "text-blue-500"
     },
     failed: {
         label: "ไม่สำเร็จ",
@@ -33,3 +36,61 @@ export const Status = {
         text_color: "text-green-400"
     },
 }
+
+export const RoleList = [
+    {
+        id: 1,
+        label: "ผู้ใช้",
+        value: "user"
+    },
+    {
+        id: 2,
+        label: "ช่างเทคนิค",
+        value: "technician"
+    },
+    {
+        id: 3,
+        label: "ผู้ดูเเล",
+        value: "admin"
+    },
+]
+
+export const TimeLocal = (time) => format(time, "hh:mm / dd MMM yyyy ", { locale: th })
+
+export const Role = (role) => {
+    switch (role) {
+        case UserRole: return "ผู้ใช้"
+        case TechnicianRole: return "ช่างเทคนิค"
+        case AdminRole: return "ผู้ดูเเล"
+        default: return "ไม่รู้จัก"
+    }
+}
+
+export const StatusList = [
+    {
+        id: 1,
+        label: "รอดำเนินการ",
+        value: "pending",
+    },
+    {
+        id: 2,
+        label: "กำลังดำเนินการ",
+        value: "progress",
+    },
+    {
+        id: 3,
+        label: "ไม่สำเร็จ",
+        value: "failed",
+    },
+    {
+        id: 4,
+        label: "ยกเลิก",
+        value: "cancelled",
+    },
+    {
+        id: 5,
+        label: "เสร็จสิ้น",
+        value: "done",
+    },
+]
+

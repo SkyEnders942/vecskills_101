@@ -28,6 +28,7 @@ const app = express()
     .use("/api/submissions", SubmissionRoute)
     .use("/api/users", UserRoute)
     .use("/api/iot", IOTRoute)
+    .use("/public" , express.static(uploadPath))
     .listen(env.PORT)
 
 

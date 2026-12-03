@@ -1,0 +1,41 @@
+services:
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: backend
+    restart: always
+    environment:
+      - DB_HOST=${DB_HOST}
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - PORT=8000
+      - JWT_SECRET=1234
+      - FRONTEND_URL=${FRONTEND_URL}
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_upload:/app/uploads
+    networks:
+    - app_net
+
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+      # args:
+      #  NEXT_PUBLIC_API_URL: ${BACKEND_URL}
+    container_name: frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    networks:
+      - app_net
+
+volumes:
+  backend_upload:
+
+networks:
+  app_net:
+    driver: bridge

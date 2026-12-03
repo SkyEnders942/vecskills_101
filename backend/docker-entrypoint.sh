@@ -1,0 +1,6 @@
+set -e
+
+mkdir -p /app/uploads
+chown -R node:node /app/uploads
+
+exec su-exec node "$@"

@@ -13,7 +13,7 @@ export async function GetIOT(req, res) {
                 ROUND(AVG(humidity), 2) AS humidity,
                 ROUND(AVG(pressure), 2) AS pressure
             FROM iot
-            WHERE recordAt >= DATE_SUB(NOW() , INTERVAL 12 HOUR)
+            
             GROUP BY hour
             ORDER BY hour ASC
         `)

@@ -139,8 +139,7 @@ export async function EditUser(req, res) {
 export async function DeleteUser(req, res) {
     try {
         const { userId } = req.params
-        const { fullname, username, role } = req.body
-
+        
         const [findUser] = await db.query(`
             SELECT * FROM users WHERE userId = ?
         `, [userId])
@@ -151,7 +150,7 @@ export async function DeleteUser(req, res) {
         await db.query(`
             DELETE FROM users 
             WHERE userId = ?
-        `, [fullname, username, role, userId])
+        `, [userId])
 
         return res.success(200, "ลบผู้ใช้สำเร็จ")
 

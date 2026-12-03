@@ -12,7 +12,7 @@ function Dialog({ ...props }: DialogPrimitive.Root.Props) {
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} className={cn("border rounded-sm p-1",props.className)}/>
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} className={cn("border rounded-sm p-1 flex flex-row items-center",props.className)}/>
 }
 
 function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {

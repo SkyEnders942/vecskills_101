@@ -5,7 +5,7 @@ export const db = mysql2.createPool({
     host: env.DB_HOST,
     database: env.DB_NAME,
     user: env.DB_USER,
-    // password: env.DB_PASS
+    password: env.DB_PASSWORD
 })
 
 db.on("connection" , () => console.log("Database is connected"))

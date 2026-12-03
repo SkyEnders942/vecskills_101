@@ -21,8 +21,10 @@ export async function UserSubmissions(req, res) {
         let sql = ``, params = []
 
         sql = `
-            SELECT COUNT(submissionId) AS total FROM submissions
-            WHERE requester = ?
+            SELECT COUNT(sub.submissionId) AS total FROM submissions sub
+            LEFT JOIN users rv
+                ON sub.reviewer = rv.userId
+            WHERE sub.requester = ?
         `
         params.push(userId)
 
@@ -43,9 +45,15 @@ export async function UserSubmissions(req, res) {
 
         sql = ``, params = []
         sql = `
-            SELECT sub.*, rv.fullname AS reviewer_name FROM submissions sub
-            INNER JOIN users rv
+            SELECT 
+            sub.*, 
+            rv.fullname AS reviewer_name ,
+            ac.fileName
+            FROM submissions sub
+            LEFT JOIN users rv
                 ON sub.reviewer = rv.userId
+            LEFT JOIN attachments ac
+                ON sub.submissionId = ac.submissionId
             WHERE sub.requester = ?
         `
         params.push(userId)
@@ -88,9 +96,11 @@ export async function GetSubmissionId(req, res) {
 
         let sql = ``, params = []
         sql = `
-            SELECT sub.*, rv.fullname AS reviewer_name FROM submissions sub
+            SELECT sub.*, rv.fullname AS reviewer_name, ac.fileName FROM submissions sub
             INNER JOIN users rv
                 ON sub.reviewer = rv.userId
+            LEFT JOIN attachments ac
+                ON sub.submissionId = ac.submissionId
             WHERE sub.submissionId = ?
         `
         params.push(submissionId)
@@ -119,7 +129,14 @@ export async function Submissions(req, res) {
         let sql = ``, params = []
 
         sql = `
-            SELECT COUNT(submissionId) AS total FROM submissions
+            SELECT COUNT(sub.submissionId) AS total 
+            FROM submissions sub
+
+            LEFT JOIN users req
+                ON sub.reviewer = req.userId
+
+            LEFT JOIN users rv
+                ON sub.reviewer = rv.userId
             WHERE 1 
         `
 
@@ -140,7 +157,21 @@ export async function Submissions(req, res) {
 
         sql = ``, params = []
         sql = `
-            SELECT * FROM submissions
+            SELECT 
+                sub.*,
+                rv.fullname AS reviewer_name ,
+                req.fullname AS requester_name,
+                ac.fileName
+            FROM submissions sub
+
+            INNER JOIN users req
+                ON sub.requester = req.userId
+
+            LEFT JOIN users rv
+                ON sub.reviewer = rv.userId
+
+            LEFT JOIN attachments ac
+                ON sub.submissionId = ac.submissionId
             WHERE 1 
         `
 
@@ -261,9 +292,9 @@ export async function ReviewSubmission(req, res) {
 
         await db.query(`
             UPDATE submissions 
-            SET status = ? , message = ? , note = ? , reviewer = ?
+            SET status = ? , message = ? , note = ? , reviewer = ? , updatedAt = ?
             WHERE submissionId = ?
-        `, [status, message, note, userId, submissionId])
+        `, [status, message, note, userId, new Date(Date.now()), submissionId])
 
         return res.success(200, "อัพเดทสถานะข้อมูลการเเจ้งซ่อมสำเร็จ")
 
@@ -310,7 +341,9 @@ export async function UploadFile(req, res) {
             VALUES ( ? , ? , ? )
             `, [submissionId, originalName, fileName])
 
-        return res.success(201, "เพิ่มไฟล์เเนบข้อมูลการเเจ้งซ่อมสำเร็จ")
+        return res.success(201, "เพิ่มไฟล์เเนบข้อมูลการเเจ้งซ่อมสำเร็จ", {
+            path: fileName
+        })
 
     } catch (error) {
         console.error(error)
@@ -343,7 +376,7 @@ export async function ReplaceFile(req, res) {
         const attachment = findFile[0] ?? null
         if (!attachment) return res.error(409, "ไม่พบไฟล์เเนบในระบบ")
 
-        await rmSync(`${uploadPath}/${attachment.fileName}`)
+        // await rmSync(`${uploadPath}/${attachment.fileName}`)
 
         const originalName = file.originalname
         const extension = originalName.split(".").pop()
@@ -357,7 +390,9 @@ export async function ReplaceFile(req, res) {
             WHERE submissionId = ?
             `, [originalName, fileName, submissionId])
 
-        return res.success(200, "เเก้ไขไฟล์เเนบข้อมูลการเเจ้งซ่อมสำเร็จ")
+        return res.success(200, "เเก้ไขไฟล์เเนบข้อมูลการเเจ้งซ่อมสำเร็จ", {
+            path: fileName
+        })
 
     } catch (error) {
         console.error(error)

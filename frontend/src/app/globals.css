@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-thai: var(--font-thai) --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -121,10 +121,32 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
+}
+
+.text-error {
+  @apply text-red-500 font-semibold text-[14px]
+}
+
+h1 {
+  @apply text-2xl font-bold
+}
+
+h2 {
+  @apply text-[18px] font-semibold
+}
+
+h3 {
+  @apply text-[16px] font-semibold
+}
+
+.card {
+  @apply shadow-md border border-zinc-400 rounded-lg py-2
 }
